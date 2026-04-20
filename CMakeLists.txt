@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Silence OpenGL GLVND warning
 cmake_policy(SET CMP0072 NEW)
 
-# ── ImGui (vendored) ─────────────────────────────────────────────────────────
+# -ImGui (vendored)
 set(IMGUI_DIR ${CMAKE_SOURCE_DIR}/vendor/imgui)
 set(IMGUI_SOURCES
         ${IMGUI_DIR}/imgui.cpp
@@ -18,7 +18,7 @@ set(IMGUI_SOURCES
         ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
 )
 
-# ── Project sources ──────────────────────────────────────────────────────────
+# ── Project sources 
 set(SOURCES
         src/main.cpp
         src/App.cpp
@@ -44,7 +44,7 @@ set(HEADERS
         src/modules/io/IOSystem.h
 )
 
-# ── Executable ───────────────────────────────────────────────────────────────
+# ── Executable 
 add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS} ${IMGUI_SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE
@@ -53,7 +53,6 @@ target_include_directories(${PROJECT_NAME} PRIVATE
         ${CMAKE_SOURCE_DIR}/src
 )
 
-# ── OpenGL & GLFW (Fedora / Linux) ───────────────────────────────────────────
 find_package(OpenGL REQUIRED)
 
 find_library(GLFW_LIBRARY NAMES glfw glfw3 PATHS /usr/lib64 /usr/lib /usr/local/lib REQUIRED)
@@ -67,7 +66,6 @@ target_link_libraries(${PROJECT_NAME}
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${GLFW_INCLUDE_DIR})
 
-# ── Compiler warnings ────────────────────────────────────────────────────────
 if(MSVC)
     target_compile_options(${PROJECT_NAME} PRIVATE /W3)
 else()
