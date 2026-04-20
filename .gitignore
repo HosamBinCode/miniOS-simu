@@ -1,0 +1,22 @@
+# Build directories
+build/
+cmake-build-debug/
+cmake-build-release/
+*.o
+*.a
+*.so
+*.exe
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Compiled executables
+mini_os_GUI_Simu
